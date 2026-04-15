@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block main %}
+<div class="px-4 py-5 my-5 text-center">
+        <h1 class="display-5 fw-bold text-body-emphasis">Pokemon Teambuilder</h1>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">What are you up to today?</p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <a href="{{ url_for('builder') }}"><button type="button" class="btn btn-danger btn-lg px-4 gap-3"><img src ='static/img.png' height ='40'>Build a Team</button></a>
+                <a href="{{ url_for('saved_teams') }}"><button type="button" class="btn btn-primary btn-lg px-4 gap-3"><img src="static/Pasted image.png" height='40'>View my Teams</button></a>
+
+
+            </div>
+        </div>
+     <figure class="text-center">
+         {% if not session['user'] %}
+    <h3 class="display-6">
+        Before you start, please, sign in or create an account
+    </h3>
+         {% endif %}
+    </figure>
+    </div>
+{% endblock %}
+
+
+

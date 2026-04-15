@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Teambuilder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nata+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href=" {{ url_for('index') }}"> <img src="https://img.pokemondb.net/sprites/black-white/normal/togekiss.png" height="50" width="50" alt=""><span style="color: #90AAD7;">Team</span><span style="color: #E8B0EB;">builder</span></a>
+            {% if not session['user'] %}
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mt-2">
+                <li class="nav-item"><a class="nav-link active" href="/register">Register</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/login">Log In</a></li>
+            </ul>
+                {% else %}
+            <ul class="nav justify-content-center">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Teams</a>
+              </li>
+                <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/builder">Team Constructor</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" aria-disabled="true" href=" {{ url_for('logout') }}">Log out</a>
+              </li>
+            </ul>
+                    {% endif %}
+
+
+    </div>
+  </div>
+
+
+</nav>
+<div id="content">
+{% block main %}{% endblock %}
+</div>
+<footer class="py-3 my-4">
+    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+
+    </ul>
+    <p class="text-center text-body-secondary">© Oleh Kaziuk</p>
+    <p class="text-center text-body-secondary">© Pokémon/Nintendo/Game Freak. This site is a fan project and not official.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+
+</body>
+</html>

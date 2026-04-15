@@ -1,0 +1,21 @@
+.grey-circle {
+  width: 60px; /* Set a specific width */
+  height: 60px; /* Set the same height as width to make it a perfect square */
+  background-color: #DCDCDC; /* Set the background color to grey */
+  border-radius: 100%; /* Apply a 50% border-radius to make it a circle */
+
+}
+
+footer {
+   left: 0;
+   bottom: 0;
+   width: 100%;
+   height: 50px;
+   text-align: center;
+   padding-bottom: 30px;
+}
+.lilli {
+  display: block;
+  margin: auto;
+  width: 95%;
+}

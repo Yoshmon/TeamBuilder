@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block main  %}
+<form method="POST" action="{{ url_for('register')}}">
+    {{ form.hidden_tag() }}
+
+    {{ form.username.label }}
+    {{ form.username() }}
+    <br/>
+    {{ form.password.label }}
+    {{ form.password() }}
+    {{ form.submit() }}
+</form>
+{% endblock %}

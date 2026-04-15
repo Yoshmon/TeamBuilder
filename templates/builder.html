@@ -1,0 +1,81 @@
+{% extends 'layout.html' %}
+
+{% block main %}
+<div class="container">
+    <fieldset>
+        <legend>
+            <p class="text-primary">Your Team</p>
+        </legend>
+    </fieldset>
+
+    <div class="border border-primary border-2 rounded-4">
+    <div class="row">
+
+            <div class="container border-primary">
+                <div class="col">
+                    <div class="row">
+
+                    {% for entry in slots %}
+                        {% if slots[entry][0] == 'finished' %}
+                        <div class="col">
+                        <div class="grey-circle"> <img src='{{ data[ slots[entry][1]][2]}}' class="lilli"> </div>
+                        </div>
+                        {% else %}
+                        <div class="col">
+                        <div class="grey-circle">  </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+    </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row justify-content-end">
+    <div class="col justify-content-end">
+    <div>
+        <a href="{{ url_for('save') }}"><button type='button' class="btn btn-success" > <img src="static/lilligant-hisui.png">Save Your Team</button></a>
+    </div>
+    </div>
+    <div class="col justify-content-end">
+        <div >
+            <a href="{{ url_for('reset_team') }}"><button type='button' class="btn btn-warning" style="background-color: #4A90D9;" > <img src="static/salamence.png">Reset Your Team</button></a>
+        </div>
+    </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <fieldset>
+        <legend>
+            <p class="text-primary">Your Options</p>
+        </legend>
+    </fieldset>
+    <div class="border border-primary border-2 rounded-4" style="padding-top: 12px; padding-bottom: 12px;">
+        <div class="col">
+            <div class="row">
+            {% for num in list%}
+                <div class="col">
+                <form method="POST" action="{{url_for('save_pokemon')}}" style="border: none;">
+
+                <button type="submit" name="number" value={{data[num][0]}} style="border: none; background-color: white;" >
+                    <div class="grey-circle"> <img src="{{ data[num][2] }}" class="lilli"> </div>
+                </button>
+                </form>
+                </div>
+
+
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+
+
+
+{% endblock %}
